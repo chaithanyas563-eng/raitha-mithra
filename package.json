@@ -1,0 +1,13 @@
+{
+  "name": "raitha-mitra-easy-run",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm --prefix client install && npm --prefix server install",
+    "dev": "concurrently -k -n API,WEB -c green,cyan \"npm:server\" \"npm:client\"",
+    "server": "npm --prefix server start",
+    "client": "npm --prefix client run dev -- --host 127.0.0.1",
+    "build": "npm --prefix client run build"
+  },
+  "devDependencies": { "concurrently": "^9.1.2" }
+}
